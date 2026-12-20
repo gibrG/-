@@ -53,32 +53,47 @@ namespace Hub7.Core.Services
             try
             {
                 Process[] processes = Process.GetProcessesByName(processName);
-                for (int i = 0; i < processes.Length; i++)
+                try
                 {
-                    Process process = processes[i];
-                    try
+                    for (int i = 0; i < processes.Length; i++)
                     {
-                        DateTime startTime = process.StartTime;
-                        info.IsRunning = true;
-                        info.Pid = process.Id;
-                        info.StartTime = startTime;
-                        info.Uptime = DateTime.Now - startTime;
-                    }
-                    catch (Win32Exception)
-                    {
-                    }
-                    catch (InvalidOperationException)
-                    {
-                    }
+                        Process process = processes[i];
+                        try
+                        {
+                            info.Pid = process.Id;
+                            info.IsRunning = true;
+                        }
+                        catch (Win32Exception)
+                        {
+                            continue;
+                        }
+                        catch (InvalidOperationException)
+                        {
+                            continue;
+                        }
 
-                    if (!info.IsRunning)
-                    {
-                        info.IsRunning = true;
-                        info.Pid = process.Id;
-                    }
+                        try
+                        {
+                            DateTime startTime = process.StartTime;
+                            info.StartTime = startTime;
+                            info.Uptime = DateTime.Now - startTime;
+                        }
+                        catch (Win32Exception)
+                        {
+                        }
+                        catch (InvalidOperationException)
+                        {
+                        }
 
-                    process.Dispose();
-                    break;
+                        break;
+                    }
+                }
+                finally
+                {
+                    for (int i = 0; i < processes.Length; i++)
+                    {
+                        processes[i].Dispose();
+                    }
                 }
             }
             catch (Exception ex)
@@ -123,11 +138,13 @@ namespace Hub7.Core.Services
                     startInfo.WorkingDirectory = directory;
                 }
 
-                Process started = Process.Start(startInfo);
-                if (started == null)
+                using (Process started = Process.Start(startInfo))
                 {
-                    logger.Warn("Process.Start не создал процесс для \"" + app.Name + "\".");
-                    return false;
+                    if (started == null)
+                    {
+                        logger.Warn("Process.Start не создал процесс для \"" + app.Name + "\".");
+                        return false;
+                    }
                 }
 
                 logger.Info("Запущено приложение \"" + app.Name + "\".");
@@ -154,7 +171,17 @@ namespace Hub7.Core.Services
                 return false;
             }
 
-            Process[] processes = Process.GetProcessesByName(processName);
+            Process[] processes;
+            try
+            {
+                processes = Process.GetProcessesByName(processName);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Не удалось найти процесс приложения \"" + app.Name + "\": " + ex.Message);
+                return false;
+            }
+
             if (processes.Length == 0)
             {
                 return false;

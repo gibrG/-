@@ -10,11 +10,11 @@
         "projectUniqueName": "/workspaces/-/Hub7.Core/Hub7.Core.csproj",
         "projectName": "Hub7.Core",
         "projectPath": "/workspaces/-/Hub7.Core/Hub7.Core.csproj",
-        "packagesPath": "/tmp/dotnet-home/.nuget/packages/",
+        "packagesPath": "/home/codespace/.nuget/packages/",
         "outputPath": "/workspaces/-/Hub7.Core/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/tmp/dotnet-home/.nuget/NuGet/NuGet.Config"
+          "/home/codespace/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net48"
@@ -62,11 +62,11 @@
         "projectUniqueName": "/workspaces/-/Hub7.Plugins.Sample/Hub7.Plugins.Sample.csproj",
         "projectName": "Hub7.Plugins.Sample",
         "projectPath": "/workspaces/-/Hub7.Plugins.Sample/Hub7.Plugins.Sample.csproj",
-        "packagesPath": "/tmp/dotnet-home/.nuget/packages/",
+        "packagesPath": "/home/codespace/.nuget/packages/",
         "outputPath": "/workspaces/-/Hub7.Plugins.Sample/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/tmp/dotnet-home/.nuget/NuGet/NuGet.Config"
+          "/home/codespace/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net48"

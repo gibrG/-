@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "UUYJM1uMCvw=",
+  "dgSpecHash": "94X8RUigLII=",
   "success": true,
   "projectFilePath": "/workspaces/-/Hub7.Plugins.Sample/Hub7.Plugins.Sample.csproj",
   "expectedPackageFiles": [
-    "/tmp/dotnet-home/.nuget/packages/microsoft.netframework.referenceassemblies/1.0.3/microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
-    "/tmp/dotnet-home/.nuget/packages/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+    "/home/codespace/.nuget/packages/microsoft.netframework.referenceassemblies/1.0.3/microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "/home/codespace/.nuget/packages/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
   ],
   "logs": []
 }
