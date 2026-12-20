@@ -53,8 +53,9 @@ namespace Hub7.Core.Services
             try
             {
                 Process[] processes = Process.GetProcessesByName(processName);
-                foreach (Process process in processes)
+                for (int i = 0; i < processes.Length; i++)
                 {
+                    Process process = processes[i];
                     try
                     {
                         DateTime startTime = process.StartTime;
@@ -76,6 +77,7 @@ namespace Hub7.Core.Services
                         info.Pid = process.Id;
                     }
 
+                    process.Dispose();
                     break;
                 }
             }

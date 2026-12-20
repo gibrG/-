@@ -431,7 +431,7 @@
     ]
   },
   "packageFolders": {
-    "/home/codespace/.nuget/packages/": {}
+    "/tmp/dotnet-home/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -439,11 +439,11 @@
       "projectUniqueName": "/workspaces/-/Hub7.Plugins.Sample/Hub7.Plugins.Sample.csproj",
       "projectName": "Hub7.Plugins.Sample",
       "projectPath": "/workspaces/-/Hub7.Plugins.Sample/Hub7.Plugins.Sample.csproj",
-      "packagesPath": "/home/codespace/.nuget/packages/",
+      "packagesPath": "/tmp/dotnet-home/.nuget/packages/",
       "outputPath": "/workspaces/-/Hub7.Plugins.Sample/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/codespace/.nuget/NuGet/NuGet.Config"
+        "/tmp/dotnet-home/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net48"
