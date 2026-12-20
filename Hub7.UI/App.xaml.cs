@@ -13,6 +13,7 @@ namespace Hub7.UI
     {
         private NotifyIcon notifyIcon;
         private MainViewModel mainViewModel;
+        private MainWindow mainWindow;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -25,7 +26,7 @@ namespace Hub7.UI
             IconService iconService = new IconService();
             mainViewModel = new MainViewModel(config, processService, iconService);
 
-            MainWindow mainWindow = new MainWindow();
+            mainWindow = new MainWindow();
             mainWindow.DataContext = mainViewModel;
             mainWindow.Show();
             mainViewModel.Start();
@@ -62,20 +63,20 @@ namespace Hub7.UI
 
         private void OnOpen(object sender, EventArgs e)
         {
-            MainWindow window = MainWindow as MainWindow;
-            if (window == null)
+            if (mainWindow == null)
             {
-                window = new MainWindow();
-                window.Show();
+                mainWindow = new MainWindow();
+                mainWindow.DataContext = mainViewModel;
+                mainWindow.Show();
             }
             else
             {
-                if (!window.IsVisible)
+                if (!mainWindow.IsVisible)
                 {
-                    window.Show();
+                    mainWindow.Show();
                 }
 
-                window.Activate();
+                mainWindow.Activate();
                 if (mainViewModel != null)
                 {
                     mainViewModel.Start();

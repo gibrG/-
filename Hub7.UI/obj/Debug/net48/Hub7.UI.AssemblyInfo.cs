@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hub7.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3fd1aa21b9f8085a97b63f47d6acba91b287b6b7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a64473e24040555c01992f8c0d0b4eb3bfddc31")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hub7.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hub7.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
