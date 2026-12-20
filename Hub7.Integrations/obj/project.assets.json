@@ -431,7 +431,7 @@
     ]
   },
   "packageFolders": {
-    "/tmp/dotnet-home/.nuget/packages/": {}
+    "/home/codespace/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -439,11 +439,11 @@
       "projectUniqueName": "/workspaces/-/Hub7.Integrations/Hub7.Integrations.csproj",
       "projectName": "Hub7.Integrations",
       "projectPath": "/workspaces/-/Hub7.Integrations/Hub7.Integrations.csproj",
-      "packagesPath": "/tmp/dotnet-home/.nuget/packages/",
+      "packagesPath": "/home/codespace/.nuget/packages/",
       "outputPath": "/workspaces/-/Hub7.Integrations/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/tmp/dotnet-home/.nuget/NuGet/NuGet.Config"
+        "/home/codespace/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net48"

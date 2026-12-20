@@ -2,14 +2,14 @@ using System;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Threading;
-using Hub7.Core.Models;
 using Hub7.Core.Abstractions;
+using Hub7.Core.Models;
 using Hub7.Core.Services;
 
 namespace Hub7.UI.ViewModels
 {
     /// <summary>Модель представления главного окна Hub7.</summary>
-    public sealed class MainViewModel : ObservableObject
+    public sealed class MainViewModel : ObservableObject, IDisposable
     {
         private readonly Hub7Config config;
         private readonly IProcessService processService;
@@ -57,6 +57,13 @@ namespace Hub7.UI.ViewModels
         public void Stop()
         {
             refreshTimer.Stop();
+        }
+
+        /// <summary>Останавливает таймер и освобождает его подписку.</summary>
+        public void Dispose()
+        {
+            refreshTimer.Stop();
+            refreshTimer.Tick -= OnRefreshTick;
         }
 
         /// <summary>Обновляет все плитки.</summary>

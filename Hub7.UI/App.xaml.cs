@@ -48,7 +48,7 @@ namespace Hub7.UI
         {
             if (mainViewModel != null)
             {
-                mainViewModel.Stop();
+                mainViewModel.Dispose();
             }
 
             if (notifyIcon != null)
