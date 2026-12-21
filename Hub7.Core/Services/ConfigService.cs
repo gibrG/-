@@ -157,6 +157,34 @@ namespace Hub7.Core.Services
 
             HashSet<string> profileIds = BuildIdSet(config.MinecraftProfiles, profile => profile.Id);
             HashSet<string> vpnIds = BuildIdSet(config.VpnConfigs, vpn => vpn.Id);
+            HashSet<string> appIds = BuildIdSet(config.Apps, app => app.Id);
+            HashSet<string> modeHotkeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (VpnRule rule in config.VpnRules)
+            {
+                if (rule == null)
+                {
+                    errors.Add("Пустое VPN-правило.");
+                    continue;
+                }
+
+                if (!string.IsNullOrWhiteSpace(rule.VpnConfigId) &&
+                    !vpnIds.Contains(rule.VpnConfigId))
+                {
+                    errors.Add("VPN-правило ссылается на отсутствующую конфигурацию \"" +
+                               rule.VpnConfigId + "\".");
+                }
+
+                if (string.IsNullOrWhiteSpace(rule.AppId))
+                {
+                    errors.Add("В VPN-правиле не задан Id приложения.");
+                }
+                else if (!appIds.Contains(rule.AppId))
+                {
+                    errors.Add("VPN-правило ссылается на отсутствующее приложение \"" +
+                               rule.AppId + "\".");
+                }
+            }
 
             foreach (Mode mode in config.Modes)
             {
@@ -165,9 +193,15 @@ namespace Hub7.Core.Services
                     errors.Add("Имя режима не заполнено.");
                 }
 
-                if (!IsValidHotkey(mode.Hotkey))
+                uint modifiers;
+                uint virtualKey;
+                if (!HotkeyParser.TryParse(mode.Hotkey, out modifiers, out virtualKey))
                 {
                     errors.Add("Некорректный хоткей режима \"" + mode.Name + "\".");
+                }
+                else if (!modeHotkeys.Add(modifiers + ":" + virtualKey))
+                {
+                    errors.Add("Хоткей режима \"" + mode.Name + "\" уже используется.");
                 }
 
                 foreach (ModeAction action in mode.Actions)
@@ -175,6 +209,11 @@ namespace Hub7.Core.Services
                     if (!IsValidActionType(action.Type))
                     {
                         errors.Add("Неизвестный тип действия в режиме \"" + mode.Name + "\".");
+                    }
+
+                    if (action.Type == ActionType.Plugin && string.IsNullOrWhiteSpace(action.Target))
+                    {
+                        errors.Add("В действии плагина режима \"" + mode.Name + "\" не задан ID действия.");
                     }
 
                     if (!string.IsNullOrWhiteSpace(action.ProfileId) &&
@@ -202,6 +241,11 @@ namespace Hub7.Core.Services
                     errors.Add("Некорректный хоткей глобального поиска.");
                 }
 
+                if (!IsValidHotkey(config.Settings.MainWindowHotkey))
+                {
+                    errors.Add("Некорректный хоткей главного окна.");
+                }
+
                 if (!IsValidModeHotkeyPrefix(config.Settings.ModeHotkeyPrefix))
                 {
                     errors.Add("Некорректный префикс хоткеев режимов.");
@@ -215,13 +259,15 @@ namespace Hub7.Core.Services
         public static Hub7Config CreateDefault()
         {
             Hub7Config config = new Hub7Config();
+            AddDefaultApps(config);
             config.MinecraftProfiles.Add(new McProfile
             {
                 Id = "mc-1",
                 Name = "Minecraft 1.20.1",
                 Directory = "%APPDATA%\\.minecraft",
                 Version = "1.20.1",
-                JvmArgs = "-Xmx4G"
+                JvmArgs = "-Xmx4G",
+                LauncherPath = @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe"
             });
 
             config.Snippets.Add(new Snippet
@@ -231,13 +277,27 @@ namespace Hub7.Core.Services
                 Title = "Git status",
                 Text = "git status"
             });
+            config.Snippets.Add(new Snippet
+            {
+                Id = "snippet-deepseek-review",
+                Tag = "deepseek",
+                Title = "DeepSeek: code review",
+                Text = "Review the following code for correctness, edge cases, and maintainability. Explain findings and suggest focused fixes:\n\n{code}"
+            });
+            config.Snippets.Add(new Snippet
+            {
+                Id = "snippet-git-check",
+                Tag = "git",
+                Title = "Git: safe review commands",
+                Text = "git status --short\ngit diff --check\ngit diff"
+            });
 
             config.VpnConfigs.Add(new VpnConfig
             {
                 Id = "vpn-main",
                 Name = "Основной VPN",
                 Type = VpnType.WireGuard,
-                Path = ""
+                FilePath = ""
             });
 
             Mode playMode = new Mode
@@ -266,7 +326,7 @@ namespace Hub7.Core.Services
             playMode.Actions.Add(new ModeAction
             {
                 Type = ActionType.Music,
-                Playlist = "Игровой микс"
+                Target = "play"
             });
             playMode.Actions.Add(new ModeAction
             {
@@ -276,6 +336,195 @@ namespace Hub7.Core.Services
 
             config.Modes.Add(playMode);
             return config;
+        }
+
+        private static void AddDefaultApps(Hub7Config config)
+        {
+            if (config.Apps.Count > 0)
+            {
+                return;
+            }
+
+            config.Apps.AddRange(new[]
+            {
+                new AppEntry
+                {
+                    Id = "default-steam",
+                    Name = "Steam",
+                    Path = @"%ProgramFiles(x86)%\Steam\steam.exe"
+                },
+                new AppEntry
+                {
+                    Id = "vesktop",
+                    Name = "Vesktop",
+                    Path = @"C:\Users\Admin\AppData\Local\vesktop\vesktop.exe"
+                },
+                new AppEntry
+                {
+                    Id = "legacy-launcher",
+                    Name = "Legacy Launcher",
+                    Path = @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe"
+                },
+                new AppEntry
+                {
+                    Id = "default-browser",
+                    Name = "Браузер",
+                    Path = @"%ProgramFiles%\Internet Explorer\iexplore.exe"
+                }
+            });
+        }
+
+        private static void MigrateLegacyApps(Hub7Config config)
+        {
+            MigrateSeededAppPath(
+                config,
+                "vesktop",
+                new[]
+                {
+                    @"%LOCALAPPDATA%\Programs\Vesktop\vesktop.exe",
+                    @"%LOCALAPPDATA%\Discord\Update.exe"
+                },
+                @"C:\Users\Admin\AppData\Local\vesktop\vesktop.exe");
+            MigrateSeededAppPath(
+                config,
+                "legacy-launcher",
+                new[]
+                {
+                    @"%APPDATA%\.minecraft\LegacyLauncher\LegacyLauncher.exe"
+                },
+                @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe");
+            MigrateLegacyApp(
+                config,
+                "discord",
+                "vesktop",
+                new[] { "Discord" },
+                "Vesktop",
+                @"%LOCALAPPDATA%\Discord\Update.exe",
+                @"C:\Users\Admin\AppData\Local\vesktop\vesktop.exe",
+                "--processStart Discord.exe",
+                string.Empty);
+            MigrateLegacyApp(
+                config,
+                "default-discord",
+                "vesktop",
+                new[] { "Discord" },
+                "Vesktop",
+                @"%LOCALAPPDATA%\Discord\Update.exe",
+                @"C:\Users\Admin\AppData\Local\vesktop\vesktop.exe",
+                "--processStart Discord.exe",
+                string.Empty);
+            MigrateLegacyApp(
+                config,
+                "minecraft",
+                "legacy-launcher",
+                new[] { "Minecraft", "Minecraft Launcher" },
+                "Legacy Launcher",
+                @"%ProgramFiles(x86)%\Minecraft Launcher\MinecraftLauncher.exe",
+                @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe",
+                string.Empty,
+                string.Empty);
+            MigrateLegacyApp(
+                config,
+                "default-minecraft",
+                "legacy-launcher",
+                new[] { "Minecraft Launcher" },
+                "Legacy Launcher",
+                @"%ProgramFiles(x86)%\Minecraft Launcher\MinecraftLauncher.exe",
+                @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe",
+                string.Empty,
+                string.Empty);
+        }
+
+        private static void MigrateSeededAppPath(
+            Hub7Config config,
+            string appId,
+            string[] oldPaths,
+            string newPath)
+        {
+            foreach (AppEntry app in config.Apps)
+            {
+                if (app == null || !string.Equals(app.Id, appId, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                foreach (string oldPath in oldPaths)
+                {
+                    if (string.Equals(app.Path, oldPath, StringComparison.OrdinalIgnoreCase))
+                    {
+                        app.Path = newPath;
+                        break;
+                    }
+                }
+            }
+        }
+
+        private static void MigrateLegacyApp(
+            Hub7Config config,
+            string oldId,
+            string newId,
+            string[] oldNames,
+            string newName,
+            string oldDefaultPath,
+            string newDefaultPath,
+            string oldDefaultArgs,
+            string newDefaultArgs)
+        {
+            AppEntry legacyEntry = null;
+            foreach (AppEntry app in config.Apps)
+            {
+                if (app != null && string.Equals(app.Id, oldId, StringComparison.OrdinalIgnoreCase))
+                {
+                    legacyEntry = app;
+                    break;
+                }
+            }
+
+            if (legacyEntry == null)
+            {
+                return;
+            }
+
+            foreach (AppEntry app in config.Apps)
+            {
+                if (app != null &&
+                    !ReferenceEquals(app, legacyEntry) &&
+                    string.Equals(app.Id, newId, StringComparison.OrdinalIgnoreCase))
+                {
+                    return;
+                }
+            }
+
+            legacyEntry.Id = newId;
+            if (string.IsNullOrWhiteSpace(legacyEntry.Name) || ContainsName(oldNames, legacyEntry.Name))
+            {
+                legacyEntry.Name = newName;
+            }
+
+            if (string.IsNullOrWhiteSpace(legacyEntry.Path) ||
+                string.Equals(legacyEntry.Path, oldDefaultPath, StringComparison.OrdinalIgnoreCase))
+            {
+                legacyEntry.Path = newDefaultPath;
+            }
+
+            if (string.IsNullOrWhiteSpace(legacyEntry.Args) ||
+                string.Equals(legacyEntry.Args, oldDefaultArgs, StringComparison.Ordinal))
+            {
+                legacyEntry.Args = newDefaultArgs;
+            }
+        }
+
+        private static bool ContainsName(string[] names, string name)
+        {
+            foreach (string candidate in names)
+            {
+                if (string.Equals(candidate, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static string GetDefaultConfigPath()
@@ -306,14 +555,41 @@ namespace Hub7.Core.Services
                 config.VpnConfigs = new List<VpnConfig>();
             }
 
+            if (config.VpnRules == null)
+            {
+                config.VpnRules = new List<VpnRule>();
+            }
+
             if (config.Apps == null)
             {
                 config.Apps = new List<AppEntry>();
             }
 
+            MigrateLegacyApps(config);
+            AddDefaultApps(config);
+
             if (config.Settings == null)
             {
                 config.Settings = new Hub7Settings();
+            }
+            else if (string.IsNullOrWhiteSpace(config.Settings.MainWindowHotkey))
+            {
+                config.Settings.MainWindowHotkey = "Ctrl+Alt+0";
+            }
+
+            if (string.IsNullOrWhiteSpace(config.Settings.WireGuardExePath))
+            {
+                config.Settings.WireGuardExePath = @"C:\Program Files\WireGuard\wireguard.exe";
+            }
+
+            if (config.Settings.YandexClientId == null)
+            {
+                config.Settings.YandexClientId = string.Empty;
+            }
+
+            if (config.Settings.YandexDefaultPlaylist == null)
+            {
+                config.Settings.YandexDefaultPlaylist = string.Empty;
             }
 
             foreach (Mode mode in config.Modes)
@@ -398,7 +674,8 @@ namespace Hub7.Core.Services
                    type == ActionType.Vpn ||
                    type == ActionType.Music ||
                    type == ActionType.Dnd ||
-                   type == ActionType.OpenUrls;
+                   type == ActionType.OpenUrls ||
+                   type == ActionType.Plugin;
         }
 
         private static bool IsValidHotkey(string hotkey)

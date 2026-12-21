@@ -18,8 +18,26 @@ namespace Hub7.Core.Models
         [DataMember]
         public VpnType Type { get; set; }
 
-        /// <summary>Путь к конфигурации или исполняемому файлу.</summary>
+        /// <summary>Путь к отдельному файлу WireGuard.</summary>
         [DataMember]
-        public string Path { get; set; }
+        public string FilePath { get; set; }
+
+        [DataMember]
+        public string InterfaceAddress { get; set; }
+
+        [DataMember]
+        public string Dns { get; set; }
+
+        [DataMember]
+        public string Endpoint { get; set; }
+
+        [DataMember]
+        public string AllowedIPs { get; set; }
+
+        [DataMember]
+        public string PublicKey { get; set; }
+
+        [DataMember]
+        public int? PersistentKeepalive { get; set; }
     }
 }

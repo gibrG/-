@@ -20,3 +20,10 @@
 /workspaces/-/Hub7.UI/obj/Debug/net48/Hub7.UI.exe
 /workspaces/-/Hub7.UI/obj/Debug/net48/Hub7.UI.pdb
 /workspaces/-/Hub7.UI/obj/Debug/net48/App.baml
+/workspaces/-/Hub7.UI/obj/Debug/net48/ClipboardWindow.baml
+/workspaces/-/Hub7.UI/obj/Debug/net48/ModeEditorWindow.baml
+/workspaces/-/Hub7.UI/obj/Debug/net48/SearchWindow.baml
+/workspaces/-/Hub7.UI/obj/Debug/net48/Themes/Dark.baml
+/workspaces/-/Hub7.UI/obj/Debug/net48/ClipboardWindow.g.cs
+/workspaces/-/Hub7.UI/obj/Debug/net48/ModeEditorWindow.g.cs
+/workspaces/-/Hub7.UI/obj/Debug/net48/SearchWindow.g.cs

@@ -1,0 +1,78 @@
+<Window x:Class="Hub7.UI.PluginsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Плагины Hub7"
+        Width="820"
+        Height="570"
+        MinWidth="680"
+        MinHeight="460"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="18" Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+      <TextBlock Text="Плагины Hub7" FontSize="21" FontWeight="SemiBold" />
+      <TextBlock Text="{Binding PluginDirectory}"
+                 Foreground="{DynamicResource SecondaryTextBrush}"
+                 TextTrimming="CharacterEllipsis" />
+    </StackPanel>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource GlassPanelBrush}"
+              BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1"
+              CornerRadius="8" Padding="10">
+        <ListBox ItemsSource="{Binding Plugins}" SelectedItem="{Binding SelectedPlugin}"
+                 BorderThickness="0">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="2,4">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Version}" FontSize="11"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock Text="{Binding Status}" FontSize="11"
+                           TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+      <Border Grid.Column="2" Background="{DynamicResource GlassPanelBrush}"
+              BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1"
+              CornerRadius="8" Padding="14">
+        <StackPanel>
+          <TextBlock Text="{Binding SelectedPlugin.Name}" FontSize="17" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding SelectedPlugin.Description}"
+                     Foreground="{DynamicResource SecondaryTextBrush}"
+                     TextWrapping="Wrap" Margin="0,5,0,12" />
+          <TextBlock Text="Действия режима" FontWeight="SemiBold" />
+          <ListBox ItemsSource="{Binding SelectedPlugin.Actions}"
+                   DisplayMemberPath="Id" MinHeight="110" Margin="0,5,0,12" />
+          <TextBlock Text="Добавьте действие в редактор режимов: Type = Plugin, Target = ID действия."
+                     Foreground="{DynamicResource SecondaryTextBrush}"
+                     TextWrapping="Wrap" />
+          <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource SecondaryTextBrush}"
+                     TextWrapping="Wrap" Margin="0,12,0,0" />
+        </StackPanel>
+      </Border>
+    </Grid>
+    <StackPanel Grid.Row="2" Orientation="Horizontal"
+                HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button Content="Открыть папку"
+              Style="{StaticResource SecondaryButtonStyle}"
+              Click="OnOpenFolderClick" />
+      <Button Content="Перезагрузить"
+              Style="{StaticResource PrimaryButtonStyle}"
+              Click="OnReloadClick" Margin="7,0,0,0" />
+      <Button Content="Закрыть"
+              Style="{StaticResource GhostButtonStyle}"
+              IsCancel="True" Margin="7,0,0,0" />
+    </StackPanel>
+  </Grid>
+</Window>

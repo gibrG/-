@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Hub7.Integrations")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a64473e24040555c01992f8c0d0b4eb3bfddc31")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1e995f795f82c06724c9044f321c7fa075d224ec")]
 [assembly: System.Reflection.AssemblyProductAttribute("Hub7.Integrations")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Hub7.Integrations")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

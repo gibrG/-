@@ -23,6 +23,10 @@ namespace Hub7.Core.Models
         [DataMember]
         public List<VpnConfig> VpnConfigs { get; set; }
 
+        /// <summary>Правила подключения VPN при запуске приложений.</summary>
+        [DataMember]
+        public List<VpnRule> VpnRules { get; set; }
+
         /// <summary>Список приложений плиток.</summary>
         [DataMember]
         public List<AppEntry> Apps { get; set; }
@@ -38,6 +42,7 @@ namespace Hub7.Core.Models
             MinecraftProfiles = new List<McProfile>();
             Snippets = new List<Snippet>();
             VpnConfigs = new List<VpnConfig>();
+            VpnRules = new List<VpnRule>();
             Apps = new List<AppEntry>();
             Settings = new Hub7Settings();
         }

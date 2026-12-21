@@ -1,0 +1,9 @@
+/workspaces/-/Hub7.Core/bin/Release/net48/Hub7.Core.dll
+/workspaces/-/Hub7.Core/bin/Release/net48/Hub7.Core.pdb
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.AssemblyInfoInputs.cache
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.AssemblyInfo.cs
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.csproj.CoreCompileInputs.cache
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.sourcelink.json
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.dll
+/workspaces/-/Hub7.Core/obj/Release/net48/Hub7.Core.pdb

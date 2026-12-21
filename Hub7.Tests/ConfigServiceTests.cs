@@ -137,6 +137,149 @@ namespace Hub7.Tests
         }
 
         [Fact]
+        public void Load_WhenMainWindowHotkeyIsMissing_AppliesDefaultHotkey()
+        {
+            string path = GetConfigPath();
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            File.WriteAllText(
+                path,
+                "{\"Modes\":[],\"MinecraftProfiles\":[],\"Snippets\":[],\"VpnConfigs\":[],\"Apps\":[],\"Settings\":{\"SearchHotkey\":\"Ctrl+Space\",\"ModeHotkeyPrefix\":\"Ctrl+Alt+\"}}",
+                Encoding.UTF8);
+            ConfigService service = new ConfigService(path);
+
+            Hub7Config loaded = service.Load();
+
+            Assert.Equal("Ctrl+Alt+0", loaded.Settings.MainWindowHotkey);
+        }
+
+        [Fact]
+        public void Load_WhenAppsAreEmpty_SeedsDefaultTiles()
+        {
+            string path = GetConfigPath();
+            ConfigService service = new ConfigService(path);
+            service.Save(new Hub7Config());
+
+            Hub7Config loaded = service.Load();
+
+            Assert.Equal(4, loaded.Apps.Count);
+            Assert.Equal("Steam", loaded.Apps[0].Name);
+            Assert.Equal("Браузер", loaded.Apps[3].Name);
+        }
+
+        [Fact]
+        public void Load_WhenLegacyDefaultAppIdsExist_MigratesIdsAndDefaultPaths()
+        {
+            string path = GetConfigPath();
+            ConfigService service = new ConfigService(path);
+            Hub7Config config = new Hub7Config();
+            config.Apps.Add(new AppEntry
+            {
+                Id = "discord",
+                Name = "Discord",
+                Path = @"%LOCALAPPDATA%\Discord\Update.exe",
+                Args = "--processStart Discord.exe"
+            });
+            config.Apps.Add(new AppEntry
+            {
+                Id = "minecraft",
+                Name = "Minecraft Launcher",
+                Path = @"%ProgramFiles(x86)%\Minecraft Launcher\MinecraftLauncher.exe"
+            });
+            service.Save(config);
+
+            Hub7Config loaded = service.Load();
+
+            Assert.Equal("vesktop", loaded.Apps[0].Id);
+            Assert.Equal("Vesktop", loaded.Apps[0].Name);
+            Assert.Equal(@"C:\Users\Admin\AppData\Local\vesktop\vesktop.exe", loaded.Apps[0].Path);
+            Assert.Equal(string.Empty, loaded.Apps[0].Args);
+            Assert.Equal("legacy-launcher", loaded.Apps[1].Id);
+            Assert.Equal("Legacy Launcher", loaded.Apps[1].Name);
+            Assert.Equal(
+                @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe",
+                loaded.Apps[1].Path);
+        }
+
+        [Fact]
+        public void Load_WhenCurrentDefaultAppPathsAreOld_MigratesOnlyKnownDefaults()
+        {
+            string path = GetConfigPath();
+            ConfigService service = new ConfigService(path);
+            Hub7Config config = new Hub7Config();
+            config.Apps.Add(new AppEntry
+            {
+                Id = "vesktop",
+                Name = "Vesktop",
+                Path = @"%LOCALAPPDATA%\Programs\Vesktop\vesktop.exe"
+            });
+            config.Apps.Add(new AppEntry
+            {
+                Id = "legacy-launcher",
+                Name = "Legacy Launcher",
+                Path = @"%APPDATA%\.minecraft\LegacyLauncher\LegacyLauncher.exe"
+            });
+            service.Save(config);
+
+            Hub7Config loaded = service.Load();
+
+            Assert.Equal(@"C:\Users\Admin\AppData\Local\vesktop\vesktop.exe", loaded.Apps[0].Path);
+            Assert.Equal(
+                @"C:\Users\Admin\AppData\Roaming\.tlauncher\legacy\Minecraft\LL.exe",
+                loaded.Apps[1].Path);
+        }
+
+        [Fact]
+        public void Load_WhenCurrentAppPathsAreCustom_PreservesThem()
+        {
+            string path = GetConfigPath();
+            ConfigService service = new ConfigService(path);
+            Hub7Config config = new Hub7Config();
+            config.Apps.Add(new AppEntry
+            {
+                Id = "vesktop",
+                Name = "Vesktop",
+                Path = @"D:\Portable\Vesktop.exe"
+            });
+            config.Apps.Add(new AppEntry
+            {
+                Id = "legacy-launcher",
+                Name = "Legacy Launcher",
+                Path = @"E:\Games\LL.exe"
+            });
+            service.Save(config);
+
+            Hub7Config loaded = service.Load();
+
+            Assert.Equal(@"D:\Portable\Vesktop.exe", loaded.Apps[0].Path);
+            Assert.Equal(@"E:\Games\LL.exe", loaded.Apps[1].Path);
+        }
+
+        [Fact]
+        public void Load_WhenMigratingCustomizedApp_PreservesUserFields()
+        {
+            string path = GetConfigPath();
+            ConfigService service = new ConfigService(path);
+            Hub7Config config = new Hub7Config();
+            config.Apps.Add(new AppEntry
+            {
+                Id = "discord",
+                Name = "Work Chat",
+                Path = @"D:\Tools\Chat.exe",
+                Args = "--work-profile",
+                IconPath = @"D:\Icons\Chat.ico"
+            });
+            service.Save(config);
+
+            AppEntry migrated = service.Load().Apps[0];
+
+            Assert.Equal("vesktop", migrated.Id);
+            Assert.Equal("Work Chat", migrated.Name);
+            Assert.Equal(@"D:\Tools\Chat.exe", migrated.Path);
+            Assert.Equal("--work-profile", migrated.Args);
+            Assert.Equal(@"D:\Icons\Chat.ico", migrated.IconPath);
+        }
+
+        [Fact]
         public void Save_CreatesReadableConfigFile()
         {
             string path = GetConfigPath();

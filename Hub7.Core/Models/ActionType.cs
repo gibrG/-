@@ -19,6 +19,9 @@ namespace Hub7.Core.Models
         Dnd,
 
         /// <summary>Открыть список URL-адресов.</summary>
-        OpenUrls
+        OpenUrls,
+
+        /// <summary>Выполнить зарегистрированное действие плагина.</summary>
+        Plugin
     }
 }

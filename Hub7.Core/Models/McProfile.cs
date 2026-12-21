@@ -25,5 +25,20 @@ namespace Hub7.Core.Models
         /// <summary>Аргументы JVM.</summary>
         [DataMember]
         public string JvmArgs { get; set; }
+
+        [DataMember]
+        public string JavaArgs { get; set; }
+
+        [DataMember]
+        public string JavaPath { get; set; }
+
+        [DataMember]
+        public string LauncherPath { get; set; }
+
+        [DataMember]
+        public string LauncherArgs { get; set; }
+
+        [DataMember]
+        public string GitRepoPath { get; set; }
     }
 }
