@@ -20,3 +20,8 @@
 /workspaces/-/Hub7.Tests/bin/Debug/net48/xunit.assert.dll
 /workspaces/-/Hub7.Tests/bin/Debug/net48/xunit.core.dll
 /workspaces/-/Hub7.Tests/bin/Debug/net48/xunit.execution.desktop.dll
+/workspaces/-/Hub7.Tests/bin/Debug/net48/Hub7.Integrations.dll
+/workspaces/-/Hub7.Tests/bin/Debug/net48/Hub7.UI.exe
+/workspaces/-/Hub7.Tests/bin/Debug/net48/Hub7.Integrations.pdb
+/workspaces/-/Hub7.Tests/bin/Debug/net48/Hub7.UI.pdb
+/workspaces/-/Hub7.Tests/bin/Debug/net48/Hub7.UI.exe.config

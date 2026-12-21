@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
+using Hub7.Core.Abstractions;
 using Hub7.Core.Models;
 
 namespace Hub7.Core.Services
@@ -9,11 +11,15 @@ namespace Hub7.Core.Services
     public sealed class IconService
     {
         private readonly Dictionary<string, Icon> cache;
+        private readonly HashSet<string> warnedPaths;
+        private readonly ILogger logger;
 
         /// <summary>Создаёт сервис инициализированного кэша.</summary>
-        public IconService()
+        public IconService(ILogger logger = null)
         {
             cache = new Dictionary<string, Icon>(StringComparer.OrdinalIgnoreCase);
+            warnedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            this.logger = logger ?? new NullLogger();
         }
 
         /// <summary>Возвращает иконку приложения или системную заглушку.</summary>
@@ -37,6 +43,12 @@ namespace Hub7.Core.Services
                 return cachedIcon;
             }
 
+            if (!File.Exists(expandedPath))
+            {
+                WarnOnce(expandedPath, "Файл приложения не найден.");
+                return SystemIcons.Application;
+            }
+
             try
             {
                 Icon icon = Icon.ExtractAssociatedIcon(expandedPath);
@@ -46,11 +58,20 @@ namespace Hub7.Core.Services
                     return icon;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                WarnOnce(expandedPath, "Не удалось извлечь иконку: " + ex.Message);
             }
 
             return SystemIcons.Application;
+        }
+
+        private void WarnOnce(string path, string message)
+        {
+            if (warnedPaths.Add(path))
+            {
+                logger.Warn(message + " Путь: " + path);
+            }
         }
     }
 }

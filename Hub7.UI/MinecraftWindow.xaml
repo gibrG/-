@@ -1,0 +1,123 @@
+<Window x:Class="Hub7.UI.MinecraftWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Minecraft — профили и обслуживание"
+        Width="1120"
+        Height="780"
+        MinWidth="900"
+        MinHeight="650"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="18" Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260" />
+      <ColumnDefinition Width="14" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="{DynamicResource GlassPanelBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1"
+            CornerRadius="8" Padding="12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock Text="ПРОФИЛИ MINECRAFT" FontWeight="Bold"
+                     Foreground="{DynamicResource SecondaryTextBrush}" Margin="2,0,0,10" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Новый" Style="{StaticResource SecondaryButtonStyle}" Click="OnNewProfile" />
+            <Button Content="Удалить" Style="{StaticResource DangerButtonStyle}"
+                    Click="OnDeleteProfile" Margin="7,0,0,0" />
+          </StackPanel>
+        </StackPanel>
+        <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}"
+                 BorderThickness="0">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel>
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Version}" FontSize="11"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+    <Border Grid.Column="2" Background="{DynamicResource GlassPanelBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1"
+            CornerRadius="8" Padding="16">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Text="Настройки профиля" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,10" />
+          <UniformGrid Columns="2">
+            <StackPanel Margin="0,0,8,8">
+              <TextBlock Text="Id" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.Id, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="8,0,0,8">
+              <TextBlock Text="Имя" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.Name, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,8,8">
+              <TextBlock Text="Версия" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.Version, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="8,0,0,8">
+              <TextBlock Text="Папка Minecraft (содержит saves)" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.Directory, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,8,8">
+              <TextBlock Text="Java executable (javaw.exe)" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.JavaPath, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="8,0,0,8">
+              <TextBlock Text="JavaArgs (classpath и главный класс)" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.JavaArgs, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,8,8">
+              <TextBlock Text="Аргументы JVM (например, -Xmx4G)" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.JvmArgs, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="0,0,8,8">
+              <TextBlock Text="Legacy Launcher (если используется)" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.LauncherPath, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Margin="8,0,0,8">
+              <TextBlock Text="Аргументы Legacy Launcher" Foreground="{DynamicResource SecondaryTextBrush}" />
+              <TextBox Text="{Binding SelectedProfile.LauncherArgs, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+          </UniformGrid>
+          <StackPanel Orientation="Horizontal" Margin="0,2,0,12">
+            <Button Content="Сохранить профиль" Style="{StaticResource PrimaryButtonStyle}" Click="OnSaveProfile" />
+            <Button Content="Запустить" Style="{StaticResource SecondaryButtonStyle}"
+                    Click="OnLaunchProfile" Margin="8,0,0,0" />
+            <Button Content="Бэкап миров" Style="{StaticResource SecondaryButtonStyle}"
+                    Click="OnCreateBackup" Margin="8,0,0,0" />
+          </StackPanel>
+          <TextBlock Text="Git-репозиторий конфигов/модов"
+                     Foreground="{DynamicResource SecondaryTextBrush}" />
+          <TextBox Text="{Binding SelectedProfile.GitRepoPath, UpdateSourceTrigger=PropertyChanged}" />
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,14">
+            <Button Content="Сохранить путь" Style="{StaticResource GhostButtonStyle}" Click="OnSaveProfile" />
+            <Button Content="Git status" Style="{StaticResource SecondaryButtonStyle}" Click="OnGitStatus" Margin="7,0,0,0" />
+            <Button Content="Pull (ff-only)" Style="{StaticResource SecondaryButtonStyle}" Click="OnGitPull" Margin="7,0,0,0" />
+            <Button Content="Push" Style="{StaticResource SecondaryButtonStyle}" Click="OnGitPush" Margin="7,0,0,0" />
+          </StackPanel>
+          <TextBlock Text="Резервные копии" FontWeight="SemiBold" Margin="0,0,0,4" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <ComboBox ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}"
+                      MinWidth="360" />
+            <Button Content="Обновить" Style="{StaticResource GhostButtonStyle}" Click="OnRefreshBackups" Margin="7,0,0,0" />
+            <Button Content="Откатить (объединить файлы)" Style="{StaticResource DangerButtonStyle}"
+                    Click="OnRestoreBackup" Margin="7,0,0,0" />
+          </StackPanel>
+          <TextBlock Text="Анализ последнего лога / crash-report" FontWeight="SemiBold" />
+          <Button Content="Разобрать последний сбой" Style="{StaticResource SecondaryButtonStyle}"
+                  Click="OnParseCrash" HorizontalAlignment="Left" Margin="0,6,0,6" />
+          <TextBox Text="{Binding Output}" IsReadOnly="True" AcceptsReturn="True"
+                   TextWrapping="Wrap" MinHeight="150" VerticalScrollBarVisibility="Auto"
+                   FontFamily="Consolas" />
+          <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource SecondaryTextBrush}"
+                     TextWrapping="Wrap" Margin="0,8,0,0" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Window>

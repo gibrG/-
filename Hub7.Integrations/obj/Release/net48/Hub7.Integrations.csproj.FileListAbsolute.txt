@@ -1,0 +1,13 @@
+/workspaces/-/Hub7.Integrations/bin/Release/net48/Hub7.Integrations.dll
+/workspaces/-/Hub7.Integrations/bin/Release/net48/Hub7.Integrations.pdb
+/workspaces/-/Hub7.Integrations/bin/Release/net48/Hub7.Core.dll
+/workspaces/-/Hub7.Integrations/bin/Release/net48/Hub7.Core.pdb
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.csproj.AssemblyReference.cache
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.AssemblyInfoInputs.cache
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.AssemblyInfo.cs
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.csproj.CoreCompileInputs.cache
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.sourcelink.json
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Int.B8E98AB8.Up2Date
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.dll
+/workspaces/-/Hub7.Integrations/obj/Release/net48/Hub7.Integrations.pdb

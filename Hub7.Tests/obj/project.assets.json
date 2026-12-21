@@ -145,6 +145,33 @@
         "runtime": {
           "bin/placeholder/Hub7.Core.dll": {}
         }
+      },
+      "Hub7.Integrations/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "dependencies": {
+          "Hub7.Core": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Hub7.Integrations.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Hub7.Integrations.dll": {}
+        }
+      },
+      "Hub7.UI/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "dependencies": {
+          "Hub7.Core": "1.0.0",
+          "Hub7.Integrations": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Hub7.UI.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Hub7.UI.dll": {}
+        }
       }
     }
   },
@@ -848,11 +875,23 @@
       "type": "project",
       "path": "../Hub7.Core/Hub7.Core.csproj",
       "msbuildProject": "../Hub7.Core/Hub7.Core.csproj"
+    },
+    "Hub7.Integrations/1.0.0": {
+      "type": "project",
+      "path": "../Hub7.Integrations/Hub7.Integrations.csproj",
+      "msbuildProject": "../Hub7.Integrations/Hub7.Integrations.csproj"
+    },
+    "Hub7.UI/1.0.0": {
+      "type": "project",
+      "path": "../Hub7.UI/Hub7.UI.csproj",
+      "msbuildProject": "../Hub7.UI/Hub7.UI.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net48": [
       "Hub7.Core >= 1.0.0",
+      "Hub7.Integrations >= 1.0.0",
+      "Hub7.UI >= 1.0.0",
       "Microsoft.NET.Test.Sdk >= 17.11.1",
       "Microsoft.NETFramework.ReferenceAssemblies >= 1.0.3",
       "xunit >= 2.4.2",
@@ -888,6 +927,12 @@
           "projectReferences": {
             "/workspaces/-/Hub7.Core/Hub7.Core.csproj": {
               "projectPath": "/workspaces/-/Hub7.Core/Hub7.Core.csproj"
+            },
+            "/workspaces/-/Hub7.Integrations/Hub7.Integrations.csproj": {
+              "projectPath": "/workspaces/-/Hub7.Integrations/Hub7.Integrations.csproj"
+            },
+            "/workspaces/-/Hub7.UI/Hub7.UI.csproj": {
+              "projectPath": "/workspaces/-/Hub7.UI/Hub7.UI.csproj"
             }
           }
         }

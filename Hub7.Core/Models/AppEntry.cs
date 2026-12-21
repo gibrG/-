@@ -25,5 +25,8 @@ namespace Hub7.Core.Models
         /// <summary>Необязательный путь к пользовательской иконке.</summary>
         [DataMember]
         public string IconPath { get; set; }
+
+        [DataMember]
+        public string WorkingDirectory { get; set; }
     }
 }

@@ -1,0 +1,13 @@
+/workspaces/-/Hub7.Plugins.Sample/bin/Release/net48/Hub7.Plugins.Sample.dll
+/workspaces/-/Hub7.Plugins.Sample/bin/Release/net48/Hub7.Plugins.Sample.pdb
+/workspaces/-/Hub7.Plugins.Sample/bin/Release/net48/Hub7.Core.dll
+/workspaces/-/Hub7.Plugins.Sample/bin/Release/net48/Hub7.Core.pdb
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.csproj.AssemblyReference.cache
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.AssemblyInfoInputs.cache
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.AssemblyInfo.cs
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.csproj.CoreCompileInputs.cache
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.sourcelink.json
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plu.0EC8E258.Up2Date
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.dll
+/workspaces/-/Hub7.Plugins.Sample/obj/Release/net48/Hub7.Plugins.Sample.pdb

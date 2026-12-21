@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Interop;
 using Hub7.Core.Models;
@@ -13,6 +15,7 @@ namespace Hub7.Core.Services
     public sealed class ProcessService : IProcessService
     {
         private readonly ILogger logger;
+        private readonly VpnRuleService vpnRuleService;
 
         /// <summary>Создаёт сервис с заглушкой логирования.</summary>
         public ProcessService()
@@ -22,8 +25,14 @@ namespace Hub7.Core.Services
 
         /// <summary>Создаёт сервис с указанным логгером.</summary>
         public ProcessService(ILogger logger)
+            : this(logger, null)
+        {
+        }
+
+        public ProcessService(ILogger logger, VpnRuleService vpnRuleService)
         {
             this.logger = logger ?? new NullLogger();
+            this.vpnRuleService = vpnRuleService;
         }
 
         /// <summary>Возвращает текущее состояние приложения.</summary>
@@ -132,7 +141,9 @@ namespace Hub7.Core.Services
                     UseShellExecute = true
                 };
 
-                string directory = Path.GetDirectoryName(expandedPath);
+                string directory = string.IsNullOrWhiteSpace(app.WorkingDirectory)
+                    ? Path.GetDirectoryName(expandedPath)
+                    : Environment.ExpandEnvironmentVariables(app.WorkingDirectory);
                 if (!string.IsNullOrEmpty(directory))
                 {
                     startInfo.WorkingDirectory = directory;
@@ -148,6 +159,11 @@ namespace Hub7.Core.Services
                 }
 
                 logger.Info("Запущено приложение \"" + app.Name + "\".");
+                if (vpnRuleService != null)
+                {
+                    Task.Run(() => ApplyVpnRuleAsync(app));
+                }
+
                 return true;
             }
             catch (Exception ex)
@@ -253,6 +269,19 @@ namespace Hub7.Core.Services
             }
 
             return app.Name == null ? string.Empty : app.Name.Trim();
+        }
+
+        private async Task ApplyVpnRuleAsync(AppEntry app)
+        {
+            try
+            {
+                await vpnRuleService.ApplyForAppStartAsync(app, CancellationToken.None)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Не удалось применить VPN-правило для \"" + app.Name + "\": " + ex.Message);
+            }
         }
 
         private static void FillVisibleWindowInfo(ProcessInfo info)
